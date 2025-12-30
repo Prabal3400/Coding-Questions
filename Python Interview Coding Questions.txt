@@ -1,0 +1,35 @@
+
+
+#Sorting Array in linear time containing only [-1 0 and 1]
+arr=[-1,0,1,-1,0,0,1]
+#expected Output [-1,-1,0,0,0,1,1]
+d={}
+ans=[]
+for i in arr:
+    if i in d:
+        d[i]+=1
+    else:
+        d[i]=1
+#or d[i]=d.get(i,0)+1
+#print(d)
+for key,value in d.items():
+    ans.extend([key]*value)
+print(ans)
+#or 
+'''for _ in range(freq.get(val,0)):
+        arr[index]=val
+        index+=1'''
+		
+		
+		
+#Word Frequency		
+str= "This is a pleasing moment of all moment that is pleasing in a while This is something a kind of fun loving and pleasant moment"
+l=[]
+d={}
+l=str.split(" ")
+for i in l:
+    if i in d:
+        d[i]+=1
+    else:
+        d[i]=1
+print(d)
