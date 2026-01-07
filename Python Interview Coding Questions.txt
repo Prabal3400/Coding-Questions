@@ -1,5 +1,3 @@
-
-
 #Sorting Array in linear time containing only [-1 0 and 1]
 arr=[-1,0,1,-1,0,0,1]
 #expected Output [-1,-1,0,0,0,1,1]
@@ -33,3 +31,308 @@ for i in l:
     else:
         d[i]=1
 print(d)
+
+
+
+#max Consecutive characters and its count
+input1="aabbdddabbbbbbb"
+#Expected Output1:7 Output2:b
+curr_c=1
+max_c=0
+max_ch=input1[0]
+for i in range (1,len(input1)):
+    if input1[i]==input1[i-1]:
+        curr_c+=1
+        if curr_c>max_c:
+            max_c=curr_c
+            max_ch=input1[i]
+    else:
+        curr_c=1
+print(max_c)
+print(max_ch)
+
+
+#JSON to Tabular format
+import json 
+json_string='[ {"id": 1, "name": "Alice", "age": 20, "grade": "A"}, {"id": 2, "name": "Bob", "age": 22, "grade": "B"}, {"id": 3, "name": "Charlie", "age": 21, "grade": "A"}, {"id": 4, "name": "David", "age": 23, "grade": "C"} ]'
+#Step-1 Receive the JSON array of student objects.
+#to convert json_string to the list (of dictionaries)
+data = json.loads(json_string)
+#print(data[0])
+#now writing code to get the keys (the headers for our table)
+#Step-2 Extract the keys from the JSON objects (e.g., id, name, age, grade).
+headers = list(data[0].keys())
+#print(keys)
+#Step-3 Create a structure to hold rows.First row = headers (column names).
+table = [] 
+table.append(["ID", "Name", "Age", "Grade"])
+for obj in data:
+    row = [obj[key] for key in headers]
+    table.append(row)
+print(table)
+#Step-4 Convert to tabular format with Pandas
+import pandas as pd
+df = pd.DataFrame(table[1:], columns=table[0])
+print(df)
+
+
+
+
+#Nested JSON to tabular format
+import json 
+import pandas as pd
+data=[
+  {
+    "id": 1,
+    "name": "Alice",
+    "details": {
+      "age": 20,
+      "grade": "A"
+    },
+    "courses": [
+      {"course_id": "C101", "course_name": "Mathematics"},
+      {"course_id": "C102", "course_name": "Physics"}
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Bob",
+    "details": {
+      "age": 22,
+      "grade": "B"
+    },
+    "courses": [
+      {"course_id": "C103", "course_name": "Chemistry"}
+    ]
+  }
+]
+rows=[]
+# Step 2: Iterate through students 
+for student in data: 
+    student_id = student["id"]
+    #print(student_id)
+    student_name = student["name"] 
+    age = student["details"]["age"] 
+    grade = student["details"]["grade"]
+    # Step 3: Iterate through courses 
+    for course in student["courses"]: 
+        course_id = course["course_id"] 
+        course_name = course["course_name"]
+    # Step 4: Form row 
+        row = [student_id, student_name, age, grade, course_id, course_name] 
+        rows.append(row)
+# Step 5: Convert to DataFrame 
+headers = ["id", "name", "age", "grade", "course_id", "course_name"]
+df = pd.DataFrame(rows, columns=headers) 
+print(df)
+
+
+
+# Binary search by feeding input
+def binary_search(arr,to_search):
+    left=0
+    right=len(arr)-1
+    while left<=right:
+        mid=(left+right)//2
+        if arr[mid] ==to_search:
+            return mid
+        elif arr[mid] > to_search:
+            right=mid-1
+        else:
+            left=mid+1
+    return -1
+
+arr=[2,5,7,56,88,90,101,1101]
+to_search=1101
+ans=binary_search(arr,to_search)
+print(ans)
+
+
+# Binary search by user input
+def binary_search(arr,to_search):
+    left=0
+    right=len(arr)-1
+    while left<=right:
+        mid=(left+right)//2
+        if arr[mid] ==to_search:
+            return mid
+        elif arr[mid] > to_search:
+            right=mid-1
+        else:
+            left=mid+1
+    return -1
+arr=list(map(int,input("Enter array").split()))
+to_search=int(input("Enter a no to be searched"))
+#arr=[2,5,7,56,88,90,101,1101]
+#to_search=1101
+ans=binary_search(arr,to_search)
+if ans != -1: 
+    print(f"Element {to_search} found at index {ans}")
+else:
+    print(f"Element {to_search} not found in array")
+	
+	
+	
+# Binary search to find the ideal index of a element if that element is not present in array
+def binary_search(arr,to_search):
+    left=0
+    right=len(arr)-1
+    while left<=right:
+        mid=(left+right)//2
+        if arr[mid] ==to_search: 
+            return mid
+        elif arr[mid] > to_search:
+            right=mid-1
+        else:
+            left=mid+1
+    return left
+arr=list(map(int,input("Enter array").split()))
+to_search=int(input("Enter a no to be searched"))
+#arr=[2,5,7,56,88,90,101,1101]
+#to_search=1101
+ans=binary_search(arr,to_search)
+if ans != -1: 
+    print(f"Element {to_search} should be found at index {ans}")
+	
+
+
+
+class Book:
+    def __init__(self, title, author, isbn):
+        self.title = title
+        self.author = author
+        self.isbn = isbn
+        self.available = True   # by default, book is available
+
+    def __str__(self):
+        status = "Available" if self.available else "Not Available"
+        return f"'{self.title}' by {self.author} (ISBN: {self.isbn}) - {status}"
+
+
+class Library:
+    def __init__(self):
+        self.books = []
+
+    def add_book(self, book):
+        self.books.append(book)
+
+    def search_by_title(self, title):
+        return [book for book in self.books if book.title.lower() == title.lower()]
+
+    def borrow_book(self, isbn):
+        for book in self.books:
+            if book.isbn == isbn and book.available:
+                book.available = False
+                return book
+        return None
+
+    def return_book(self, isbn):
+        for book in self.books:
+            if book.isbn == isbn and not book.available:
+                book.available = True
+                return book
+        return None
+
+
+class Member:
+    def __init__(self, name, member_id):
+        self.name = name
+        self.member_id = member_id
+        self.borrowed_books = []
+
+    def borrow(self, library, isbn):
+        book = library.borrow_book(isbn)
+        if book:
+            self.borrowed_books.append(book)
+            print(f"{self.name} borrowed {book.title}")
+        else:
+            print(f"{self.name} could not borrow book with ISBN {isbn}")
+
+    def return_book(self, library, isbn):
+        book = library.return_book(isbn)
+        if book and book in self.borrowed_books:
+            self.borrowed_books.remove(book)
+            print(f"{self.name} returned {book.title}")
+        else:
+            print(f"{self.name} could not return book with ISBN {isbn}")
+
+    def __str__(self):
+        borrowed_titles = [book.title for book in self.borrowed_books]
+        return f"Member: {self.name}, Borrowed Books: {borrowed_titles}"
+
+
+# --- Demo ---
+if __name__ == "__main__":
+    # Create library
+    library = Library()
+
+    # Add books
+    library.add_book(Book("Python Basics", "John Doe", "12345"))
+    library.add_book(Book("Data Structures", "Jane Smith", "67890"))
+    library.add_book(Book("Machine Learning", "Andrew Ng", "11111"))
+
+    # Create member
+    member = Member("Prabal", "M001")
+
+    # Show initial library state
+    print("\nInitial Library:")
+    for b in library.books:
+        print(b)
+
+    # Borrow a book
+    member.borrow(library, "12345")
+
+    # Show library after borrowing
+    print("\nLibrary after borrowing:")
+    for b in library.books:
+        print(b)
+
+    # Return a book
+    member.return_book(library, "12345")
+
+    # Show library after returning
+    print("\nLibrary after returning:")
+    for b in library.books:
+        print(b)
+
+    # Show member state
+    print("\nMember Info:")
+    print(member)
+	
+
+#Converting JSON to dictionaries and tables	
+import pandas as pd
+import json
+data = '''{
+  "employees": [
+    {
+      "id": 1,
+      "name": "Alice",
+      "department": "Engineering",
+      "salary": 75000
+    },
+    {
+      "id": 2,
+      "name": "Bob",
+      "department": "HR",
+      "salary": 50000
+    },
+    {
+      "id": 3,
+      "name": "Charlie",
+      "department": "Finance",
+      "salary": 60000
+    }
+  ]
+}'''
+#converting to dictionary
+parsed=json.loads(data)
+print(parsed)
+#now converting to table
+df=pd.DataFrame(parsed["employees"])
+print(df)
+
+        
+
+
+
