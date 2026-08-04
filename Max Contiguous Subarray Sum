@@ -24,5 +24,18 @@ for i in range(0,len(input)):
             max_sum=curr_sum
 print(max_sum)
 
+#Kaden's Algo
+input=[2,3,-8,7,-1,2,3]
+#O(n)
+curr_sum=0
+#initialising max_sum with minimum possible no in python
+max_sum=float('-inf')
+for i in range(0,(len(input))):
+    curr_sum+=input[i]
+    max_sum=max(curr_sum,max_sum)
+    if curr_sum<0:
+        curr_sum=0
+print(max_sum)
+
 
 
