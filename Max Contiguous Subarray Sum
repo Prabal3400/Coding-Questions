@@ -1,0 +1,11 @@
+#Contiguous Subarray Max Sum
+input=[2,3,-8,7,-1,2,3]
+#O(n^2)
+max_sum=input[0]
+for i in range(0,len(input)):
+    curr_sum=0
+    for j in range(i,len(input)):
+        curr_sum=curr_sum+input[j]
+        if curr_sum>max_sum:
+            max_sum=curr_sum
+print(max_sum)
