@@ -1,5 +1,19 @@
 #Contiguous Subarray Max Sum
 input=[2,3,-8,7,-1,2,3]
+#O(n^3)
+max_sum=-100
+for i in range(0,len(input)):
+    for j in range(i,len(input)):
+        curr_sum=0
+        for k in range(i,j+1):
+            curr_sum=curr_sum+input[k]
+        max_sum=max(max_sum,curr_sum)
+print(max_sum)
+
+
+
+#Contiguous Subarray Max Sum
+input=[2,3,-8,7,-1,2,3]
 #O(n^2)
 max_sum=input[0]
 for i in range(0,len(input)):
@@ -11,13 +25,4 @@ for i in range(0,len(input)):
 print(max_sum)
 
 
-input=[2,3,-8,7,-1,2,3]
-#O(n^3)
-max_sum=-100
-for i in range(0,len(input)):
-    for j in range(i,len(input)):
-        curr_sum=0
-        for k in range(i,j+1):
-            curr_sum=curr_sum+input[k]
-        max_sum=max(max_sum,curr_sum)
-print(max_sum)
+
